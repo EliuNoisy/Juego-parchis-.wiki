@@ -1,12 +1,11 @@
 PARCHIS STAR
-
 Arquitectura de Software
 
 Integrantes:
 
 Karol Guadalupe López Navarro - 00000252668 
 Cristopher Alejandro Reyes Yocupicio - 00000261589 
-Martin Eliú+u Ayón Osuna - 00000252028 
+Martin Eliu Ayón Osuna - 00000252028 
 Jorge Omar Zazueta Huerta - 00000251932 
 Ashly Chantal Cota Pacheco - 0000252260
 
