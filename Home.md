@@ -1,12 +1,27 @@
-PARCHIS STAR
-Arquitectura de Software
+#  Proyecto: Parchís Star
+Materia. Arquitectura de Software
 
-Integrantes:
+## Integrantes del equipo y roles asumidos
 
-Karol Guadalupe López Navarro - 00000252668 
-Cristopher Alejandro Reyes Yocupicio - 00000261589 
-Martin Eliu Ayón Osuna - 00000252028 
-Jorge Omar Zazueta Huerta - 00000251932 
-Ashly Chantal Cota Pacheco - 0000252260
+_**Desarrolladores Backend**_
+>Martin Eliu Ayon Osuna  252028
+> > Jorge Omar Zazueta Huerta  252028
+***
 
-Repositorio del Proyecto: [github.com/EliuNoisy/Juego-parchis](https://github.com/EliuNoisy/Juego-parchis-)
+_**Desarrolladora Frontend**_
+>Karol Guadalupe Lopez Navarro 252668
+***
+
+_**Arquitecta de Software**_
+> Ashly Shantal Cota Pacheco  252028
+
+
+_**Pruebas del Sistema (Tester)**_
+>Cristopher Alejandro Reyes Yocupicio
+***
+
+## Enlace al repositorio del código
+
+
+
+
