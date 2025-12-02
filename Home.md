@@ -4,20 +4,20 @@ Materia. Arquitectura de Software
 ## Integrantes del equipo y roles asumidos
 
 _**Desarrolladores Backend**_
->Martin Eliu Ayon Osuna  252028
-> > Jorge Omar Zazueta Huerta  252028
+>Martin Eliu Ayon Osuna - 252028
+> > Jorge Omar Zazueta Huerta - 251932
 ***
 
 _**Desarrolladora Frontend**_
->Karol Guadalupe Lopez Navarro 252668
+>Karol Guadalupe Lopez Navarro - 252668
 ***
 
 _**Arquitecta de Software**_
-> Ashly Shantal Cota Pacheco  252028
+> Ashly Shantal Cota Pacheco - 252260
 
 
 _**Pruebas del Sistema (Tester)**_
->Cristopher Alejandro Reyes Yocupicio
+>Cristopher Alejandro Reyes Yocupicio - 261589
 ***
 
 ## Enlace al repositorio del código
@@ -26,9 +26,7 @@ _**Pruebas del Sistema (Tester)**_
 ***
 
 ## Descripción del proyecto.
-Parchis Star es una versión digital y multijugador del clásico juego de mesa Parchís donde compites en línea con amigos u otros jugadores para llevar tus cuatro fichas desde la casa hasta la meta antes que los demás. Se juega tirando dados, sacando fichas de la base, avanzando por el tablero, comiendo fichas rivales y aprovechando casillas especiales como estrellas o seguros para ganar ventaja.
-
-Parchís Star se estructura como una aplicación web con pantallas en HTML y lógica en JavaScript, basada en el flujo clásico de registro, selección de usuario, creación/unión a sala y tablero de juego. El usuario primero crea un perfil con nombre y avatar (guardado en localStorage), luego entra a la pantalla principal donde puede crear una sala (como anfitrión) o unirse usando un código (como invitado); ambos casos almacenan el código de sala y el rol en localStorage y redirigen a la sala de espera, que conecta con el servidor por WebSocket usando ese código y rol. Cuando están emparejados, SalaEspera redirige a Tablero.html donde se gestiona la partida y el movimiento de fichas mediante mensajes del servidor, permitiendo juego online sincronizado.
+Este proyecto busca crear un sistema que se encargue de manejar y controlar las partes más importantes del juego, asegurándose de que todo lo que haga el jugador se procese bien, en orden y sin errores. La idea es usar una arquitectura que haga más fácil la comunicación entre el cliente y el servidor, además de llevar el control completo de cómo avanza la partida. En resumen, se quiere lograr un sistema estable, claro y fácil de usar tanto para los jugadores como para el equipo que lo desarrolla.
 ***
 
 
