@@ -9,7 +9,7 @@
 
 # Diagrama de despliegue
 ***
-<img width="1823" height="594" alt="image" src="https://github.com/user-attachments/assets/4af43e33-2813-4e8a-808c-7949630f55e2" />
+<img width="1825" height="761" alt="image" src="https://github.com/user-attachments/assets/62fb8e52-1c7d-4c92-b22d-e9ade26f0843" />
 
 > `Ese diagrama de despliegue muestra cómo se ejecuta el juego de Parchís en dos nodos iguales (Nodo Jugador 1 y Nodo Jugador 2)` conectados por una red TCP/IP. En cada nodo, la Vista (pantallas de sala de espera y tablero) envía eventos de usuario al ControladorPartida, que aplica las operaciones de juego sobre las clases del modelo (Partida, ReglasJuego, Tablero, Jugador, Dado y Casilla/Ficha). Cuando hay que sincronizar la partida con otros jugadores, el ControladorPartida avisa al ControladorRed, que usa la capa P2P (P2PNetworkManager, ConexionPeer, DescubrimientoRed y Dispatcher) para enviar y enrutar MensajeJuego a través de la red, manteniendo ambos nodos coordinados.
 ***
