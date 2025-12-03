@@ -1,7 +1,7 @@
 # Diagrama de componentes
 ***
 
-> <img width="1061" height="737" alt="image" src="https://github.com/user-attachments/assets/475cffd7-6ab1-4bae-b60e-dbf74fb969fd" />
+> <img width="1161" height="770" alt="image" src="https://github.com/user-attachments/assets/df049e03-ae1d-42ea-81fa-cfc4d710f4e7" />
 
 
 > Este `diagrama de componentes `muestra la arquitectura general del juego de Parchís en modo P2P. En la parte de Vista se encuentran las pantallas de sala de espera y tablero, que interactúan con el Controlador de Partida. Este controlador utiliza el `Modelo (Partida, Jugador, Ficha, Tablero, Dado y ReglasJuego)` para aplicar la lógica del juego y, a su vez, se apoya en el Controlador de Red.` La capa de Red P2P, formada por P2PNetworkManager, DescubrimientoRed, Dispatcher, ConexionPeer y MensajeJuego,` se encarga de enviar y recibir los mensajes necesarios para sincronizar la partida entre los distintos jugadores.
