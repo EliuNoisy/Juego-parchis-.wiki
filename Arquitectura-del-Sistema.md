@@ -23,3 +23,11 @@
 <img width="1246" height="701" alt="image" src="https://github.com/user-attachments/assets/d526aaa7-be76-4796-88da-300aaf2961d2" />
 
 > Este diagrama muestra una arquitectura Peer to Peer con varios jugadores (Jugador 1, 2, 3 y 4), donde cada uno es un “peer” independiente. Dentro de cada jugador hay tres partes: una Interfaz de Usuario (tablero y fichas), un Motor del Juego (reglas y turnos) y un Módulo de Comunicación P2P (conexiones entre peers). No existe un servidor central: los módulos P2P de cada jugador se conectan entre sí para intercambiar información. Cada jugador mantiene su propia copia sincronizada del tablero y la red P2P transmite movimientos de fichas, turnos, eventos del dado y estado del tablero.fichas en meta gana la partida.
+
+> # Explicación del estilo arquitectónico asignado y cómo se aplica al proyecto
+
+El estilo arquitectónico Peer to Peer organiza el sistema como una red de nodos que tienen el mismo rol y nivel de responsabilidad, sin un servidor central que controle todo. Cada nodo puede enviar y recibir peticiones, compartir datos y colaborar con los demás de forma directa a través de la red. Esto permite repartir la carga de trabajo, aumentar la tolerancia a fallos y facilitar que el sistema crezca, ya que al sumar nuevos nodos también se suman recursos y capacidad de procesamiento.
+
+## ¿Cómo se aplica?
+En el juego de Parchís, este estilo se aplica haciendo que cada jugador ejecute una instancia completa del juego: cada nodo tiene su propia lógica de partida y su propia interfaz. A través de la capa de comunicación P2P, los nodos se conectan entre sí y se envían mensajes con las acciones importantes (tiradas de dado, movimientos de fichas, cambios de turno, etc.). Cada vez que un nodo recibe un mensaje, actualiza su copia local del tablero, de manera que todos mantienen el mismo estado sin necesidad de un servidor central. Así, todos los jugadores actúan como iguales en la red y la coordinación de la partida se consigue mediante el intercambio de mensajes entre peers.
+
