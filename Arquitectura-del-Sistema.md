@@ -14,3 +14,10 @@
 > `Ese diagrama de despliegue muestra cómo se ejecuta el juego de Parchís en dos nodos iguales (Nodo Jugador 1 y Nodo Jugador 2)` conectados por una red TCP/IP. En cada nodo, la Vista (pantallas de sala de espera y tablero) envía eventos de usuario al ControladorPartida, que aplica las operaciones de juego sobre las clases del modelo (Partida, ReglasJuego, Tablero, Jugador, Dado y Casilla/Ficha). Cuando hay que sincronizar la partida con otros jugadores, el ControladorPartida avisa al ControladorRed, que usa la capa P2P (P2PNetworkManager, ConexionPeer, DescubrimientoRed y Dispatcher) para enviar y enrutar MensajeJuego a través de la red, manteniendo ambos nodos coordinados.
 ***
 
+# Descripción del estilo arquitectónico asignado
+
+> Se utiliza el estilo arquitectónico Peer to Peer (P2P), en el que el sistema se construye como una red de nodos con el mismo nivel de responsabilidad, en lugar de depender de un servidor central. En este enfoque, cada nodo puede solicitar y ofrecer servicios al resto, compartiendo directamente información y recursos con otros participantes de la red. Esto permite distribuir la carga de trabajo, evitar puntos únicos de fallo y facilitar que el sistema crezca de forma más flexible y escalable a medida que se incorporan nuevos nodos.
+
+<img width="1437" height="773" alt="image" src="https://github.com/user-attachments/assets/0bd8d31b-212d-45b6-976c-22f2a4ca0523" />
+
+Este diagrama muestra una arquitectura Peer to Peer con varios jugadores (Jugador 1, 2, 3 y 4), donde cada uno es un “peer” independiente. Dentro de cada jugador hay tres partes: una Interfaz de Usuario (tablero y fichas), un Motor del Juego (reglas y turnos) y un Módulo de Comunicación P2P (conexiones entre peers). No existe un servidor central: los módulos P2P de cada jugador se conectan entre sí para intercambiar información. Cada jugador mantiene su propia copia sincronizada del tablero y la red P2P transmite movimientos de fichas, turnos, eventos del dado y estado del tablero.fichas en meta gana la partida.
