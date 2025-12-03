@@ -50,8 +50,7 @@
 > Se pueden cambiar o mejorar cosas en una capa sin romper las demás. Por ejemplo, puedes modificar cómo se ve una pantalla sin tocar la lógica de la partida, o cambiar reglas del juego sin tener que reescribir las vistas.
 ***
 # Patrón Dispatcher
-> <img width="1194" height="381" alt="image" src="https://github.com/user-attachments/assets/c0f1c69b-ec51-450d-ace3-b8e364b169c0" />
-
+> <img width="1858" height="785" alt="image" src="https://github.com/user-attachments/assets/a0a10b4c-729f-4c96-a1c5-cade5247abb6" />
 ## Diagrama de secuencia o flujo
 El diagrama representa que cuando el jugador hace una acción en la pantalla, esa acción se envía al controlador de la partida, que construye un mensaje genérico con el tipo de evento y los datos y lo manda a través del `controlador de red` y `la red P2P` hasta el otro nodo; allí el controlador de red pasa el mensaje al dispatcher, el dispatcher se lo entrega al manejador de mensajes, el manejador actualiza el estado de la partida y, por último, el controlador de la partida hace que la pantalla se actualice para que el jugador vea el cambio.
 
