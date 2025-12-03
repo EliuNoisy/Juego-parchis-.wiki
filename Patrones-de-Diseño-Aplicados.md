@@ -22,7 +22,7 @@
 ### ¿Qué clase(s) pertenecen a la Vista?   
 > En el patrón MVC, la Vista es la parte que se encarga de `mostrar la información al usuario y de ofrecer las pantallas con las que interactúa.` En mi proyecto de Parchís, la Vista está formada por las páginas web que presentan el tablero, los formularios y las distintas pantallas de navegación. Estas pantallas solo representan visualmente los datos que reciben del Modelo y del Controlador, sin implementar lógica de juego ni reglas internas.
 
-### Pantallas de la Vista:
+### Clases de la Vista (Pantallas):
 > * Principal.html
 > * Registro.html
 > * SeleccionUsuario.html
