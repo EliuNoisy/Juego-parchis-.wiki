@@ -6,13 +6,13 @@
 ### Clase Partida
 ### Representa una partida completa de Parchís y coordina todo el juego.
 **### Atributos principales:**
-•	idPartida: int - Identificador único de la partida
-•	jugadores: List<Jugador> - Lista de jugadores participantes (2-4 jugadores)
-•	tablero: Tablero - Tablero donde se desarrolla el juego
-•	dado: Dado - Dado utilizado para generar movimientos
-•	reglas: ReglasJuego - Conjunto de reglas aplicadas
-•	turnoActual: Jugador - Jugador que tiene el turno actual
-•	contadorSeis: int - Cuenta los 6 consecutivos del turno actual
+* * idPartida: int - Identificador único de la partida
+* * jugadores: List<Jugador> - Lista de jugadores participantes (2-4 jugadores)
+* * tablero: Tablero - Tablero donde se desarrolla el juego
+* * dado: Dado - Dado utilizado para generar movimientos
+* * reglas: ReglasJuego - Conjunto de reglas aplicadas
+* * turnoActual: Jugador - Jugador que tiene el turno actual
+* * contadorSeis: int - Cuenta los 6 consecutivos del turno actual
 Métodos principales:
 •	Partida(id: int) - Constructor de la partida
 •	iniciarPartida(): void - Inicia la partida, verifica jugadores y asigna primer turno
