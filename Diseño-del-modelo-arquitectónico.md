@@ -1,151 +1,319 @@
 # Diseño del Modelo Arquitectonico - Diagrama de clases UML
 
-<img width="1079" height="910" alt="image" src="https://github.com/user-attachments/assets/5025c05d-1845-4010-bf40-7e8d53ca0c3b" />
+<img width="1026" height="858" alt="Captura de pantalla 2025-12-05 000709" src="https://github.com/user-attachments/assets/e893eed4-6e91-4666-afe3-0dfdff04c739" />
+
 
 ***
 
 
-# Atributos y Métodos Clave de Cada Clase
-# Clase Partida
-> La clase Partida representa una partida completa de Parchís y coordina todo el juego.
+## Atributos y Métodos Clave de Cada Clase
+#️⃣ Clase Partida
 
-## Atributos principales:
-* > idPartida: identifica de forma única la partida.
-* > jugadores: lista de jugadores que participan.
-* > tablero: tablero donde se mueven las fichas.
-* > dado: dado que se lanza en cada turno.
-* > reglas: conjunto de reglas que se aplican a la partida.
-* > turnoActual: jugador al que le toca jugar en ese momento.
-* > contadorSeis: cuenta cuántos seis seguidos se han sacado en el turno.
+Representa una partida completa de Parchís y coordina todo el juego.
 
-## Métodos principales:
-* > iniciarPartida: comprueba que haya suficientes jugadores, prepara el tablero y asigna el primer turno.
-* > cambiarTurno: pasa el turno al siguiente jugador y reinicia la cuenta de seises.
-* > finalizarPartida: revisa cuántas fichas en meta tiene cada jugador y decide el ganador.
-* > agregarJugador: añade un jugador nuevo mientras no se supere el máximo permitido.
-* > buscarJugadorPorColor: localiza a un jugador a partir del color de sus fichas.
-* > métodos para consultar el jugador en turno y la lista de jugadores.
+Atributos principales
 
-# Clase Jugador
-> La clase Jugador representa a cada participante de la partida.
-## Atributos principales:
-* > idJugador: identifica al jugador.
-* > nombre: nombre con el que se muestra en el juego.
-* > avatar: imagen o icono del jugador.
-* > color: color que identifica sus fichas.
-* > fichas: conjunto de fichas que pertenecen al jugador.
-* > turno: indica si es su turno actual.
+idPartida: int – Identificador único de la partida
 
-## Métodos principales:
-* > seleccionarFicha: permite elegir una de sus fichas para moverla.
-* > obtener fichas en casa y en juego: separa fichas que no han salido de las que ya están en el tablero.
-* > obtener fichas disponibles: indica qué fichas se pueden mover según el valor del dado.
-* > métodos para consultar y cambiar sus datos básicos (nombre, color, turno).
+jugadores: List<Jugador> – Lista de jugadores participantes (2–4 jugadores)
 
-# Clase Ficha
-La clase Ficha representa una pieza que se mueve por el tablero.
-## Atributos principales:
-* > idFicha: identifica de forma única a la ficha.
-* > color: coincide con el color del jugador dueño.
-* > posicion: indica dónde está la ficha (casa, recorrido o meta).
-* > enCasa: indica si aún no ha salido al tablero.
-* > enMeta: indica si ya ha llegado al final del recorrido.
-* > jugadorId: referencia al jugador propietario.
-* > Métodos principales:
-* > mover: avanza la ficha por el tablero si está en juego.
-* > regresarACasa: devuelve la ficha a su posición inicial cuando es capturada.
-* > llegarMeta: marca la ficha como finalizada al llegar a la meta.
-* > métodos para consultar y actualizar su estado y posición.
+tablero: Tablero – Tablero donde se desarrolla el juego
 
-# Clase Dado
-La clase Dado representa el dado usado en la partida.
-## Atributos principales:
-* > valor: almacena el último número obtenido al lanzar.
-* > Métodos principales:
-* > lanzar: genera un número del uno al seis.
-* > obtener valor: devuelve el último resultado del dado.
+dado: Dado – Dado utilizado para generar movimientos
 
-# Clase Tablero
-La clase Tablero representa el recorrido por el que se mueven las fichas.
-## Atributos principales:
-* > casillas: lista de todas las posiciones del tablero.
-* > constantes internas que definen el tamaño y la zona de meta.
-* > Métodos principales:
-* > inicializarTablero: crea y configura todas las casillas (normales y seguras).
-* > moverFicha: actualiza la posición de una ficha en el tablero y gestiona su llegada a meta.
-* > obtener casilla: devuelve una casilla concreta del tablero.
-* > métodos para consultar el conjunto de casillas.
+reglas: ReglasJuego – Conjunto de reglas aplicadas
 
-# Clase ReglasJuego
-La clase ReglasJuego contiene la lógica y restricciones del juego.
-## Atributos principales:
-* > nombre: nombre de la variante de reglas.
-* > descripcion: explicación general de las reglas.
-* > Métodos principales:
-* > comprobar turno extra: revisa si se obtiene turno adicional al sacar un seis.
-* > comprobar salida con cinco: decide si se puede sacar ficha de casa con el valor actual del dado.
-* > controlar tres seises seguidos: aplica la penalización si corresponde.
-* > comprobar llegada a meta: revisa si una ficha ha terminado su recorrido.
-* > aplicar reglas: aplica la lógica de capturas, barreras y premios después de cada movimiento.
+turnoActual: Jugador – Jugador que tiene el turno actual
 
-# Clase Casilla
-La clase Casilla representa una posición del tablero.
-## Atributos principales:
-* > indice: número que identifica la casilla.
-* > tipo: indica si la casilla es normal o segura.
-* > fichas: fichas que están actualmente en esa casilla.
-* > Métodos principales:
-* > esSegura: indica si en esa casilla no se pueden capturar fichas.
-* > agregarFicha y removerFicha: añaden o quitan fichas de la casilla.
-* > obtener fichas: devuelve las fichas que ocupan la casilla.
-* > verificarBarrera: comprueba si hay dos fichas del mismo color formando una barrera.
-***
+contadorSeis: int – Cuenta los seis consecutivos del turno actual
 
+Métodos principales
 
-# Relaciones entre clases
-## Jugador – Ficha:
-> Cada jugador posee una lista de fichas (exactamente cuatro), todas de su color.
-> Es una relación uno a muchos (un jugador tiene varias fichas).
-> Es composición: las fichas se crean junto al jugador y no tienen sentido sin él.
-## Ficha – Casilla:
-> Cada ficha está colocada en una casilla del tablero, o en la “casa” cuando aún no ha salido.
-> Es una asociación: la ficha puede cambiar de casilla durante la partida y las casillas existen aunque no haya fichas encima.
+Partida(id: int) – Constructor de la partida
 
-## Tablero – Casilla:
-> El tablero está formado por un conjunto fijo de casillas que representan las posiciones del recorrido.
-> Es una relación de uno a muchos (un tablero contiene muchas casillas).
-> Es composición: las casillas solo existen como parte del tablero.
+iniciarPartida(): void – Verifica jugadores y asigna primer turno
 
-## Partida – Jugador, Dado, ReglasJuego, Tablero:
-> La partida coordina todo el juego: jugadores, dado, reglas y tablero.
-> Con los jugadores hay agregación: la partida tiene una lista de jugadores, pero estos podrían existir fuera de esta partida.
-> Con el dado, las reglas y el tablero hay composición: se crean dentro de la partida y solo tienen sentido mientras la partida existe.
-> La partida actúa como “centro de control” que organiza el flujo del juego.
+cambiarTurno(): void – Avanza al siguiente jugador
 
-## ReglasJuego – Ficha, Casilla, Jugador, Tablero:
-> El objeto ReglasJuego utiliza fichas, casillas, jugadores y tablero para comprobar si los movimientos son válidos, aplicar castigos y premios, y decidir eventos como comer fichas o llegar a meta.
-> Es una dependencia / asociación de uso: ReglasJuego necesita estas clases para funcionar, pero no es dueña de ellas ni controla su ciclo de vida.
+setTurnoActual(jugadorId: int): void – Establece el turno manualmente
 
-***
+finalizarPartida(): void – Determina el ganador y cierra la partida
 
-> # Reglas de negocio implementadas
-> ## Turno y Dado
-> 1. Turno extra con 6: Sacar un 6 permite repetir turno sin cambiar jugador.
-> 1. Tres 6 seguidos: Penalización: la última ficha movida vuelve a casa.
-> 1. Jugadores: Mínimo 2, máximo 4. No se permite un quinto.
-> 1. Movimiento y Fichas
-> 1. Salida con 5: Fichas en casa solo salen con un 5; máximo una por turno.
-> 1. Meta bloqueada: Fichas en meta no se mueven más.
-> 1. Movimiento básico: Avanza según el dado; si supera el final, llega a meta.
-> 1. Captura: En casilla no segura con rivales, los envía a casa y da premio extra.
-> 1. Interacción en Tablero
-> 1. Casillas seguras: No permiten capturas; protegen fichas.
-> 1. Comer fichas: En casillas normales, envía rivales a casa y recompensa con turno extra.
-> 1. Barreras: Dos fichas iguales en una casilla bloquean paso y captura rival.
-> 1. Victoria y Estados
-> 1. Estados de ficha: Casa (sale solo con 5) → Juego (móvil) → Meta (final, inmóvil).
-> 1. Llegada a meta: Marca ficha finalizada; da premio menor.
-> 1. Victoria: Primer jugador con todas sus fichas en meta gana la partida.
+agregarJugador(jugador: Jugador): void – Agrega un jugador
 
+buscarJugadorPorColor(color: String): Jugador – Retorna jugador por color
 
+getTurnoActual(): Jugador – Obtiene el jugador actual
+
+incrementarContadorSeis(): void – Incrementa conteo de seises
+
+reiniciarContadorSeis(): void – Reinicia conteo de seises
+
+#️⃣ Clase Jugador
+
+Representa a cada participante.
+
+Atributos principales
+
+idJugador: int – ID único del jugador
+
+nombre: String – Nombre del jugador
+
+avatar: String – Imagen/ícono del jugador
+
+color: String – Color (Amarillo, Azul, Rojo, Verde)
+
+fichas: List<Ficha> – Sus 4 fichas
+
+turno: boolean – Indica si es su turno
+
+Métodos principales
+
+Jugador(id: int, nombre: String, color: String) – Crea jugador con sus fichas
+
+seleccionarFicha(indice: int): Ficha – Selecciona una ficha (0–3)
+
+getFichasDisponibles(valorDado: int): List<Ficha> – Fichas movibles según dado
+
+getFichasEnCasa(): List<Ficha> – Fichas no han salido
+
+getFichasEnJuego(): List<Ficha> – Fichas en el tablero
+
+getNombre(): String
+
+getColor(): String
+
+setTurno(turno: boolean): void
+
+#️⃣ Clase Ficha
+
+Representa una pieza que se mueve por el tablero.
+
+Atributos principales
+
+idFicha: int – ID único
+
+color: String – Color
+
+posicion: int – Posición (-1 casa, 0–67 tablero)
+
+enCasa: boolean – No ha salido
+
+enMeta: boolean – Ya llegó
+
+jugadorId: int – ID del jugador dueño
+
+Métodos principales
+
+Ficha(color: String)
+
+Ficha(color: String, jugadorId: int)
+
+mover(pasos: int): void
+
+regresarACasa(): void
+
+llegarMeta(): void
+
+getColor(): String
+
+getPosicion(): int
+
+setPosicion(posicion: int): void
+
+isEnCasa(): boolean
+
+isEnMeta(): boolean
+
+#️⃣ Clase Tablero
+
+Representa el recorrido del juego.
+
+Atributos principales
+
+casillas: List<Casilla>
+
+TOTAL_CASILLAS: int = 68
+
+CASILLA_META: int = 67
+
+Métodos principales
+
+Tablero() – Inicializa las casillas
+
+moverFicha(ficha: Ficha, pasos: int): void
+
+getCasilla(posicion: int): Casilla
+
+getCasillas(): List<Casilla>
+
+#️⃣ Clase Casilla
+
+Una posición del recorrido.
+
+Atributos principales
+
+numeroCasilla: int
+
+tipo: String – "normal" o "segura"
+
+esSegura: boolean
+
+fichas: List<Ficha>
+
+Métodos principales
+
+Casilla(numero: int, tipo: String)
+
+agregarFicha(ficha: Ficha): void
+
+removerFicha(ficha: Ficha): void
+
+verificarBarrera(): boolean
+
+getFichas(): List<Ficha>
+
+esSegura(): boolean
+
+#️⃣ Clase Dado
+
+Genera valores aleatorios.
+
+Atributos principales
+
+valor: int
+
+Métodos principales
+
+Dado()
+
+lanzar(): int
+
+getValor(): int
+
+#️⃣ Clase ReglasJuego
+
+Contiene las reglas del juego.
+
+Atributos principales
+
+nombre: String
+
+descripcion: String
+
+Métodos principales
+
+ReglasJuego()
+
+verificarTurnoExtra(valorDado: int): boolean
+
+verificarSacarFichaConCinco(valorDado: int): boolean
+
+verificarTresSeisSeguidos(contadorSeis: int): boolean
+
+verificarMeta(ficha: Ficha): boolean
+
+aplicar(jugador: Jugador, ficha: Ficha, tablero: Tablero, partida: Partida): int
+
+## Relaciones entre Clases
+Partida – Jugador
+
+Agregación (1 a 2..4)
+
+Jugadores existen fuera de Partida
+
+Partida – Tablero
+
+Composición (1 a 1)
+
+Partida – Dado
+
+Composición (1 a 1)
+
+Partida – ReglasJuego
+
+Composición (1 a 1)
+
+Partida – Jugador (turnoActual)
+
+Asociación simple
+
+Jugador – Ficha
+
+Composición (1 a 4)
+
+Tablero – Casilla
+
+Composición (1 a 68)
+
+Casilla – Ficha
+
+Agregación (1 a N)
+
+Tablero – Ficha
+
+Dependencia
+
+ReglasJuego – Ficha/Casilla/Jugador/Tablero/Partida
+
+Dependencia
+
+## Reglas de Negocio Implementadas
+Salida de Casa con 5
+
+Solo sale si dado = 5
+
+Ficha pasa de casa a casilla de salida
+
+No se puede mover si está en meta
+
+Fichas en meta no se mueven
+
+Validación de movimientos
+
+Posición válida
+
+No superar meta
+
+Movimiento permitido según estado
+
+Casillas seguras y barreras
+
+Seguras: 5, 22, 39, 56…
+
+Barreras: 2 fichas mismo color en misma casilla
+
+Captura de rivales
+
+Rival vuelve a casa
+
++20 casillas premio
+
+Posible turno extra
+
+Llegada a Meta
+
+Al llegar al 67
+
++10 casillas premio
+
+Turno extra
+
+Al sacar 6
+
+Al capturar ficha
+
+Penalización por Tres 6 Seguidos
+
+Ficha vuelve a casa
+
+Se reinicia turno
+
+Turno pasa al siguiente
+
+Inicio y Fin de Partida
+
+Inicio: mínimo 2 jugadores y sin colores repetidos
+
+Fin: jugador con 4 fichas en meta gana
 
