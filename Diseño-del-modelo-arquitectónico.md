@@ -3,7 +3,7 @@
 <img width="1026" height="858" alt="Captura de pantalla 2025-12-05 000709" src="https://github.com/user-attachments/assets/e893eed4-6e91-4666-afe3-0dfdff04c739" />
 
 ## Atributos y Métodos Clave de Cada Clase
-### Clase Partida
+## Clase Partida
 Representa una partida completa de Parchís y coordina todo el juego.
 
 **Atributos principales:**
